@@ -1,5 +1,4 @@
 import Link from "next/link"
-import Image from "next/image"
 import { ArrowLeft, FileText, ShieldCheck, Trash2 } from "lucide-react"
 import { LEGAL_PATHS } from "@/lib/institutional"
 
@@ -9,6 +8,8 @@ const items = [
   { key: "deletion", href: LEGAL_PATHS.accountDeletion, label: "Excluir minha conta", short: "Excluir conta", Icon: Trash2 },
 ] as const
 
+// A página de exclusão de conta só é divulgada na seção 7 da Política de Privacidade; o item fica aqui
+// apenas para tipar o `current` da própria página, sem aparecer no menu.
 export type LegalPageKey = (typeof items)[number]["key"]
 
 /** Cabeçalho simples das páginas legais: não usa as âncoras da página inicial. */
@@ -18,7 +19,8 @@ export function LegalHeader({ current }: { current: LegalPageKey }) {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-4">
           <Link href="/" className="flex items-center" aria-label="GuinCheck — página inicial">
-            <Image src="/images/logo.png" alt="GuinCheck" width={140} height={48} className="h-10 w-auto" priority />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/marca/logo.png" alt="GuinCheck" width={400} height={243} className="h-10 w-auto" />
           </Link>
           <Link
             href="/"
@@ -29,7 +31,7 @@ export function LegalHeader({ current }: { current: LegalPageKey }) {
           </Link>
         </div>
         <nav aria-label="Informações legais" className="-mx-1 flex flex-wrap gap-2 pb-4">
-          {items.map(({ key, href, label, short, Icon }) => (
+          {items.filter((item) => item.key !== "deletion").map(({ key, href, label, short, Icon }) => (
             <Link
               key={key}
               href={href}

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { FileWarning, List, MessageCircle, Printer, ShieldCheck, Trash2, FileText, Mail } from "lucide-react"
+import { FileWarning, List, MessageCircle, Printer, ShieldCheck, FileText, Mail } from "lucide-react"
 import { Blocks } from "@/components/legal/blocks"
 import { LegalIdentity } from "@/components/legal/legal-identity"
 import { aliasesBySection, formatDatePt, pickDocument, shortHash } from "@/lib/legal/document"
@@ -83,8 +83,6 @@ export function LegalDocumentView({ type, initial }: Props) {
             </div>
           )}
 
-          {type === "privacy" && <DeletionCallout />}
-
           <div className="mt-8 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
             <aside className="print:hidden">
               <details ref={tocRef} className="rounded-xl border border-border bg-background lg:hidden">
@@ -135,6 +133,7 @@ export function LegalDocumentView({ type, initial }: Props) {
                           {section.title}
                         </h2>
                         <Blocks blocks={section.blocks} />
+                        {type === "privacy" && isRetentionSection(section) && <DeletionLink />}
                       </section>
                     ))
                   })()}
@@ -203,23 +202,20 @@ function Toc({ doc, onNavigate, label }: { doc: DisplayDocument; onNavigate?: ()
   )
 }
 
-function DeletionCallout() {
+/** Seção "7. Retenção e exclusão": único ponto do site que leva à página de exclusão de conta. */
+function isRetentionSection(section: { id: string; title: string }) {
+  return section.id === "retencao-e-exclusao" || /reten[cç][aã]o e exclus[aã]o/i.test(section.title)
+}
+
+function DeletionLink() {
   return (
-    <div className="mt-6 flex flex-col gap-4 rounded-xl border border-primary/30 bg-primary/5 p-5 sm:flex-row sm:items-center sm:justify-between print:hidden">
-      <div className="flex gap-3">
-        <Trash2 className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
-        <p className="leading-relaxed text-foreground">
-          <span className="font-semibold">Quer excluir sua conta e seus dados?</span>{" "}
-          Você pode fazer a solicitação sem entrar no aplicativo.
-        </p>
-      </div>
-      <Link
-        href={LEGAL_PATHS.accountDeletion}
-        className={`${buttonBase} shrink-0 bg-accent text-accent-foreground hover:bg-accent/90`}
-      >
-        Excluir minha conta
+    <p className="mt-4 leading-relaxed text-foreground/85">
+      Para excluir sua conta e os dados vinculados a ela, acesse a página{" "}
+      <Link href={LEGAL_PATHS.accountDeletion} className="font-medium text-primary underline underline-offset-2 hover:no-underline">
+        Exclusão de conta
       </Link>
-    </div>
+      .
+    </p>
   )
 }
 
@@ -233,10 +229,6 @@ function RelatedLinks({ type }: { type: LegalDocumentType }) {
       <Link href={other.href} className={`${buttonBase} border border-border bg-background text-foreground hover:bg-muted`}>
         <other.Icon className="h-5 w-5" aria-hidden="true" />
         Ler {other.label}
-      </Link>
-      <Link href={LEGAL_PATHS.accountDeletion} className={`${buttonBase} border border-border bg-background text-foreground hover:bg-muted`}>
-        <Trash2 className="h-5 w-5" aria-hidden="true" />
-        Excluir minha conta
       </Link>
     </nav>
   )
