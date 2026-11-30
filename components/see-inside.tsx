@@ -1,84 +1,60 @@
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { AlertTriangle, Camera, Download, FileText, History, PenTool, Smartphone } from "lucide-react"
-import { APP_URL } from "@/lib/links"
+"use client"
 
-const screenshots = [
-  {
-    icon: Smartphone,
-    label: "1. Dados do veículo",
-  },
-  {
-    icon: Camera,
-    label: "2. Fotos registradas",
-  },
-  {
-    icon: AlertTriangle,
-    label: "3. Ocorrências",
-  },
-  {
-    icon: PenTool,
-    label: "4. Assinatura na tela",
-  },
-  {
-    icon: FileText,
-    label: "5. Gerar PDF",
-  },
-  {
-    icon: History,
-    label: "6. Histórico",
-  },
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+import { StoreButtons } from "@/components/store-buttons"
+
+const capturas = [
+  { src: "/images/app/play-01.webp", alt: "Do chamado ao laudo: tela inicial e escolha entre Remoção e SOS" },
+  { src: "/images/app/play-02.webp", alt: "Preenchimento com IA por voz ou texto" },
+  { src: "/images/app/play-03.webp", alt: "Consulta de placa com marca, modelo e cor preenchidos" },
+  { src: "/images/app/play-04.webp", alt: "Vistoria item a item e fotos com código" },
+  { src: "/images/app/play-05.webp", alt: "Assinatura do cliente pelo próprio celular" },
+  { src: "/images/app/play-06.webp", alt: "Checklist preenchido por um guincheiro parceiro" },
+  { src: "/images/app/play-07.webp", alt: "Laudo em PDF com a marca da empresa" },
+  { src: "/images/app/play-08.webp", alt: "Histórico com busca por cliente, placa ou modelo" },
 ]
 
 export function SeeInside() {
   return (
-    <section id="ver-por-dentro" className="py-16 sm:py-20 lg:py-24 bg-muted scroll-mt-20">
+    <section id="ver-por-dentro" className="scroll-mt-20 bg-muted py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
-            Veja como é por dentro
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            Veja o app por dentro
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Em 30 segundos você entende.
-          </p>
+          <p className="mt-4 text-lg text-muted-foreground">Arraste para ver cada etapa do atendimento.</p>
         </div>
 
-{/* MOLDURA COM VÍDEO DO CANVA */}
-        <div className="mt-12 max-w-3xl mx-auto">
-          <div className="relative aspect-video bg-black rounded-2xl overflow-hidden shadow-xl border border-border">
-            <iframe
-              loading="lazy"
-              className="absolute inset-0 w-full h-full border-0"
-              src="https://www.canva.com/design/DAG_0PDFhCg/HE2luqFMyWu3h1Xa2n9q0A/watch?embed"
-              allowFullScreen
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            ></iframe>
+        <Carousel opts={{ align: "start" }} className="mt-12" aria-label="Telas do aplicativo">
+          <CarouselContent className="-ml-4">
+            {capturas.map((captura) => (
+              <CarouselItem key={captura.src} className="basis-[78%] pl-4 sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={captura.src}
+                  alt={captura.alt}
+                  width={720}
+                  height={1280}
+                  loading="lazy"
+                  className="h-auto w-full rounded-2xl shadow-sm ring-1 ring-black/5"
+                />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <div className="mt-8 flex items-center justify-center gap-3">
+            <CarouselPrevious className="static h-11 w-11 translate-y-0 border-primary/20" />
+            <CarouselNext className="static h-11 w-11 translate-y-0 border-primary/20" />
           </div>
-        </div>
+        </Carousel>
 
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-          {screenshots.map((screenshot, index) => (
-            <div
-              key={index}
-              className="flex flex-col items-center gap-3 p-4 bg-background rounded-xl border border-border hover:border-accent transition-colors"
-            >
-              <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-primary">
-                <screenshot.icon className="h-8 w-8 text-primary-foreground" />
-              </div>
-              <p className="text-sm font-medium text-foreground text-center">
-                {screenshot.label}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold h-14 px-8">
-            <Link href={APP_URL} target="_blank" rel="noopener noreferrer">
-              <Download className="mr-2 h-5 w-5" />
-              Acessar app
-            </Link>
-          </Button>
+        <div className="mt-10 flex justify-center">
+          <StoreButtons tone="light" align="center" />
         </div>
       </div>
     </section>

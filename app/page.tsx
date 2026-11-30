@@ -10,6 +10,7 @@ import { FAQ } from "@/components/faq"
 import { FinalCTA } from "@/components/final-cta"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
+import { MobileCtaBar } from "@/components/mobile-cta-bar"
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
       <FinalCTA />
       <Footer />
       <WhatsAppButton />
+      <MobileCtaBar />
     </main>
   )
 }

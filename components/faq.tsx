@@ -9,57 +9,52 @@ import {
 
 const faqs = [
   {
+    question: "Como começo a usar?",
+    answer: "Baixe o GuinCheck na Google Play, crie sua conta e use grátis por 7 dias. Depois, escolha o plano dentro do app.",
+  },
+  {
+    question: "Tenho iPhone. Posso usar?",
+    answer: "A versão para iPhone está a caminho da App Store. Por enquanto, o GuinCheck está disponível para Android.",
+  },
+  {
+    question: "Já uso o GuinCheck pelo navegador. E agora?",
+    answer: "Seu acesso continua. Para passar para o app da Google Play, entre com o mesmo login. Se precisar, ajudamos pelo WhatsApp.",
+  },
+  {
     question: "Funciona sem internet?",
-    answer: "Sim. Você consegue preencher, registrar fotos e ocorrências offline. Para enviar e sincronizar na nuvem, precisa de internet.",
+    answer: "Sim. Dados, vistoria e fotos ficam salvos no aparelho. A IA, a consulta de placa e o envio para a nuvem precisam de conexão.",
   },
   {
-    question: "Tem limite de fotos?",
-    answer: "Não. Você pode anexar quantas fotos precisar em cada remoção.",
+    question: "O cliente precisa instalar alguma coisa para assinar?",
+    answer: "Não. Ele pode assinar na tela do seu celular ou receber um link e assinar pelo celular dele, sem login.",
   },
   {
-    question: "O PDF sai na hora?",
-    answer: "Sim. Ao finalizar, você gera o PDF e pode enviar para o cliente.",
-  },
-  {
-    question: "Quem assina no celular?",
-    answer: "Cliente e motorista assinam na tela, no próprio celular.",
-  },
-  {
-    question: "Onde fica o histórico?",
-    answer: "No app, na área de histórico. Você consulta quando quiser.",
-  },
-  {
-    question: "Como envio para o cliente?",
-    answer: "Você compartilha por WhatsApp ou e-mail em poucos toques (quando estiver com internet).",
+    question: "Como cancelo a assinatura?",
+    answer: "Pela Google Play, em Pagamentos e assinaturas. O acesso continua até o fim do período já pago.",
   },
 ]
 
 export function FAQ() {
   return (
-    <section id="faq" className="py-16 sm:py-20 lg:py-24 bg-muted scroll-mt-20">
+    <section id="faq" className="scroll-mt-20 bg-muted py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             Perguntas frequentes
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Tire suas dúvidas sobre o GuinCheck
-          </p>
         </div>
 
         <Accordion type="single" collapsible className="mt-10 space-y-3">
           {faqs.map((faq, index) => (
             <AccordionItem
-              key={index}
+              key={faq.question}
               value={`item-${index}`}
-              className="bg-background border border-border rounded-lg px-6 data-[state=open]:border-accent"
+              className="rounded-lg border border-border bg-background px-6 data-[state=open]:border-primary/40"
             >
-              <AccordionTrigger className="text-left font-semibold text-foreground hover:text-accent hover:no-underline py-4">
+              <AccordionTrigger className="py-4 text-left text-base font-semibold text-foreground hover:no-underline">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground pb-4">
-                {faq.answer}
-              </AccordionContent>
+              <AccordionContent className="pb-4 text-muted-foreground">{faq.answer}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

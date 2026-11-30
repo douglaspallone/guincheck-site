@@ -1,93 +1,66 @@
 import Link from "next/link"
-import { User, Building2, CheckCircle, MessageCircle, Clock, Download } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { APP_URL, FLEETS_WAITLIST_WHATSAPP_URL } from "@/lib/links"
+import { CheckCircle, Clock, MessageCircle } from "lucide-react"
+import { StoreButtons } from "@/components/store-buttons"
+import { FLEETS_WAITLIST_WHATSAPP_URL } from "@/lib/links"
+
+const motorista = [
+  "Checklist pronto no celular, para Remoção e SOS",
+  "Comprovação do estado do veículo para o cliente",
+  "Menos discussão por avaria",
+  "Histórico com busca por cliente, placa ou modelo",
+]
+
+const frotas = ["Despacho para os seus motoristas", "Laudos padronizados", "Acompanhamento da operação"]
 
 export function Audience() {
   return (
-    <section id="para-quem" className="py-16 sm:py-20 lg:py-24 bg-muted scroll-mt-20">
+    <section id="para-quem" className="scroll-mt-20 bg-muted py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             Para quem é o GuinCheck?
           </h2>
         </div>
 
-        <div className="mt-12 grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          <div className="p-8 bg-background border-2 border-accent rounded-xl shadow-lg">
-            <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-accent">
-                <User className="h-7 w-7 text-accent-foreground" />
-              </div>
-              <h3 className="text-xl font-bold text-foreground">
-                Motoristas de Guincho
-              </h3>
-            </div>
-            
-            <ul className="mt-6 space-y-3">
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                <span className="text-muted-foreground">Checklist pronto no celular</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                <span className="text-muted-foreground">Comprovação para o cliente</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                <span className="text-muted-foreground">Menos dor de cabeça com avarias</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
-                <span className="text-muted-foreground">Histórico das remoções</span>
-              </li>
+        <div className="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-2">
+          <div className="flex flex-col rounded-xl border-2 border-accent bg-background p-8 shadow-sm">
+            <h3 className="font-display text-xl font-extrabold text-foreground">Guincheiro e pequena empresa</h3>
+            <ul className="mt-6 flex-1 space-y-3">
+              {motorista.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
+                  <span className="text-muted-foreground">{item}</span>
+                </li>
+              ))}
             </ul>
-
-            <Button asChild size="lg" className="w-full mt-6 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold h-12">
-              <Link href={APP_URL} target="_blank" rel="noopener noreferrer">
-                <Download className="mr-2 h-5 w-5" />
-                Acessar app
-              </Link>
-            </Button>
+            <StoreButtons tone="light" className="mt-8 lg:justify-start" />
           </div>
 
-          <div className="p-8 bg-background border border-border rounded-xl opacity-80">
-            <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary">
-                <Building2 className="h-7 w-7 text-primary-foreground" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-foreground">
-                  Frotas e Centrais
-                </h3>
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground bg-muted px-2 py-1 rounded-full mt-1">
-                  <Clock className="h-3 w-3" />
-                  Em breve
-                </span>
-              </div>
+          <div className="flex flex-col rounded-xl border border-border bg-background p-8">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="font-display text-xl font-extrabold text-foreground">Bases e frotas</h3>
+              <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                <Clock className="h-3 w-3" />
+                Em breve
+              </span>
             </div>
-            
-            <ul className="mt-6 space-y-3">
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-muted-foreground flex-shrink-0 mt-0.5" />
-                <span className="text-muted-foreground">Padronização de processos</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-muted-foreground flex-shrink-0 mt-0.5" />
-                <span className="text-muted-foreground">Relatórios organizados</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-muted-foreground flex-shrink-0 mt-0.5" />
-                <span className="text-muted-foreground">Múltiplos usuários</span>
-              </li>
+            <ul className="mt-6 flex-1 space-y-3">
+              {frotas.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-muted-foreground" />
+                  <span className="text-muted-foreground">{item}</span>
+                </li>
+              ))}
             </ul>
-
-            <Button asChild size="lg" variant="outline" className="w-full mt-6 font-semibold h-12 bg-transparent">
-              <Link href={FLEETS_WAITLIST_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="mr-2 h-5 w-5" />
-                Entrar na lista de espera
-              </Link>
-            </Button>
+            <Link
+              href={FLEETS_WAITLIST_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex h-14 items-center justify-center gap-2 rounded-xl border border-primary px-5 font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            >
+              <MessageCircle className="h-5 w-5" />
+              Entrar na lista de espera
+            </Link>
           </div>
         </div>
       </div>

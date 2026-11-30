@@ -1,73 +1,68 @@
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Download, Eye, FileText, Smartphone } from "lucide-react"
-import { APP_URL } from "@/lib/links"
+import { StoreButtons } from "@/components/store-buttons"
+
+const telas = [
+  { src: "/images/app/tela-inicio.webp", alt: "Tela inicial do GuinCheck com o botão Novo atendimento" },
+  { src: "/images/app/tela-ia-confira.webp", alt: "Dados do chamado sugeridos pela IA para conferência" },
+  { src: "/images/app/tela-concluido.webp", alt: "Atendimento finalizado com o laudo em PDF pronto para compartilhar" },
+]
+
+// Atrasos negativos: cada tela aparece por 4 s, em sequência, num ciclo de 12 s.
+const atrasos = ["0s", "-8s", "-4s"]
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-primary py-16 sm:py-20 lg:py-28">
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-      
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <section className="relative overflow-hidden bg-primary">
+      <div className="faixa-sinalizacao h-2" aria-hidden="true" />
+      <div className="absolute inset-0 top-2 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
+
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="text-center lg:text-left">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-primary-foreground leading-tight text-balance">
-              Checklist de Remoção em Minutos.{" "}
-              <span className="text-accent">Fotos Ilimitadas, Offline e PDF.</span>
+            <p className="inline-flex items-center rounded-full bg-accent/15 px-4 py-1.5 text-sm font-semibold text-accent">
+              7 dias grátis para testar
+            </p>
+
+            <h1 className="mt-6 text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-primary-foreground sm:text-5xl xl:text-6xl">
+              Do chamado ao laudo, <span className="text-accent">tudo no celular.</span>
             </h1>
-            
-            <p className="mt-6 text-lg sm:text-xl text-primary-foreground/90 max-w-xl mx-auto lg:mx-0 text-pretty">
-              Registre o estado do veículo, anote ocorrências, colha assinatura na tela e gere um PDF profissional com sua marca para enviar na hora.
+
+            <p className="mx-auto mt-6 max-w-xl text-pretty text-lg text-ink-soft sm:text-xl lg:mx-0">
+              Preencha o chamado falando, faça a vistoria com fotos, colha a assinatura do cliente por link e entregue um laudo em PDF com a sua marca.
             </p>
 
-            <p className="mt-4 text-sm text-primary-foreground/60 max-w-xl mx-auto lg:mx-0 flex items-center justify-center lg:justify-start gap-2">
-              <Smartphone className="h-4 w-4" />
-              Acesse pelo navegador, instale no celular e use offline na remoção. Para enviar e sincronizar, conecte depois.
-            </p>
+            <StoreButtons className="mt-9" />
 
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold text-base h-14 px-8">
-                <Link href={APP_URL} target="_blank" rel="noopener noreferrer">
-                  <Download className="mr-2 h-5 w-5" />
-                  Acessar app
-                </Link>
-              </Button>
-              
-              <Button asChild size="lg" variant="outline" className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-semibold text-base h-14 px-8">
-                <Link href="#ver-por-dentro">
-                  <Eye className="mr-2 h-5 w-5" />
-                  Ver por dentro
-                </Link>
-              </Button>
-            </div>
+            <p className="mt-5 text-sm text-ink-soft/80">
+              Funciona mesmo sem internet. Versão para iPhone em breve.
+            </p>
           </div>
 
-{/* Lado Direito - MOLDURA DE CELULAR COM GIF */}
-          <div className="relative flex justify-center lg:justify-end">
+          <div className="flex justify-center lg:justify-end">
             <div className="relative">
-              {/* Moldura Externa do Celular */}
-              <div className="relative w-[280px] h-[580px] bg-zinc-900 rounded-[3rem] border-[8px] border-zinc-800 shadow-2xl overflow-hidden ring-4 ring-zinc-700/20">
-                {/* Speaker/Camera area (Notch) */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-zinc-800 rounded-b-2xl z-20" />
-                
-                {/* Tela (Onde o GIF aparece) */}
-                <div className="absolute inset-0 bg-background overflow-hidden">
-                  <img 
-                    src="/images/demo.gif" // COLOQUE O CAMINHO DO SEU GIF AQUI (EX: /images/app-demo.gif)
-                    alt="Demonstração do Aplicativo" 
-                    className="w-full h-full object-cover"
+              <div className="relative h-[480px] w-[230px] overflow-hidden rounded-[2.75rem] border-[9px] border-[#1d2b4d] bg-white shadow-2xl ring-1 ring-white/10 sm:h-[600px] sm:w-[288px]">
+                {telas.map((tela, i) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={tela.src}
+                    src={tela.src}
+                    alt={i === 0 ? tela.alt : ""}
+                    aria-hidden={i === 0 ? undefined : true}
+                    width={562}
+                    height={1218}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    className="tela-ciclo absolute inset-0 h-full w-full object-cover object-top"
+                    style={{ animationDelay: atrasos[i] }}
                   />
-                </div>
+                ))}
               </div>
-              
-              {/* Ícone flutuante de PDF */}
-              <div className="absolute -bottom-4 -left-4 w-20 h-20 bg-accent rounded-2xl flex items-center justify-center shadow-lg animate-bounce-slow">
-                <FileText className="h-10 w-10 text-accent-foreground" />
+              <div className="absolute -bottom-5 -left-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-accent shadow-lg">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/icones/laudo.png" alt="" width={120} height={158} className="h-12 w-auto" />
               </div>
             </div>
           </div>
         </div>
-        </div>
+      </div>
     </section>
   )
 }

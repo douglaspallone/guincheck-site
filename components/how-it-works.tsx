@@ -1,83 +1,62 @@
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { ClipboardList, Camera, FileCheck, Download, Eye } from "lucide-react"
-import { APP_URL } from "@/lib/links"
+import { StoreButtons } from "@/components/store-buttons"
 
 const steps = [
   {
     number: "1",
-    icon: ClipboardList,
-    title: "Preencha os dados",
-    description: "Placa, modelo e local. Rápido e guiado.",
+    icon: "/images/icones/voz.png",
+    title: "Preencha o chamado",
+    description: "Fale ou cole a mensagem. A IA e a consulta de placa adiantam os dados.",
   },
   {
     number: "2",
-    icon: Camera,
-    title: "Tire fotos e registre",
-    description: "Sem limite de fotos. Mesmo sem internet.",
+    icon: "/images/icones/vistoria.png",
+    title: "Faça a vistoria",
+    description: "Marque só o que tiver avaria e tire as fotos, mesmo sem internet.",
   },
   {
     number: "3",
-    icon: FileCheck,
-    title: "Assine e gere o PDF",
-    description: "Assinatura na tela e PDF pronto para enviar.",
+    icon: "/images/icones/laudo.png",
+    title: "Colha a assinatura e envie",
+    description: "Assinatura na tela ou por link, e o laudo em PDF pronto para mandar.",
   },
 ]
 
 export function HowItWorks() {
   return (
-    <section id="como-funciona" className="py-16 sm:py-20 lg:py-24 bg-background scroll-mt-20">
+    <section id="como-funciona" className="scroll-mt-20 bg-background py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             Como funciona
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Três passos simples. Sem complicação.
-          </p>
+          <p className="mt-4 text-lg text-muted-foreground">Três passos. Sem papel e sem discussão por avaria.</p>
         </div>
 
-        <div className="mt-12 grid md:grid-cols-3 gap-8">
+        <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {steps.map((step, index) => (
-            <div key={index} className="relative">
+            <li key={step.number} className="relative">
               {index < steps.length - 1 && (
-                <div className="hidden md:block absolute top-12 left-[calc(50%+3rem)] w-[calc(100%-6rem)] h-0.5 bg-border" />
+                <div className="absolute left-[calc(50%+3.5rem)] top-12 hidden h-0.5 w-[calc(100%-7rem)] bg-border md:block" />
               )}
-              
               <div className="flex flex-col items-center text-center">
                 <div className="relative">
-                  <div className="flex h-24 w-24 items-center justify-center rounded-full bg-primary shadow-lg">
-                    <step.icon className="h-10 w-10 text-primary-foreground" />
+                  <div className="flex h-24 w-24 items-center justify-center rounded-full bg-accent">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={step.icon} alt="" width={160} height={160} className="h-12 w-12 object-contain" />
                   </div>
-                  <div className="absolute -top-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground font-bold text-sm">
+                  <div className="absolute -right-2 -top-2 flex h-9 w-9 items-center justify-center rounded-full bg-primary font-display text-base font-extrabold text-primary-foreground">
                     {step.number}
                   </div>
                 </div>
-                
-                <h3 className="mt-6 text-lg font-semibold text-foreground">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground max-w-xs">
-                  {step.description}
-                </p>
+                <h3 className="mt-6 text-lg font-semibold text-foreground">{step.title}</h3>
+                <p className="mt-2 max-w-xs text-sm text-muted-foreground">{step.description}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold h-14 px-8">
-            <Link href={APP_URL} target="_blank" rel="noopener noreferrer">
-              <Download className="mr-2 h-5 w-5" />
-              Acessar app
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="font-semibold h-14 px-8 bg-transparent">
-            <Link href="#ver-por-dentro">
-              <Eye className="mr-2 h-5 w-5" />
-              Ver por dentro
-            </Link>
-          </Button>
+        <div className="mt-12 flex justify-center">
+          <StoreButtons tone="light" align="center" />
         </div>
       </div>
     </section>
