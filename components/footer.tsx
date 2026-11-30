@@ -6,7 +6,6 @@ import { LEGAL_PATHS, SUPPORT_EMAIL } from "@/lib/institutional"
 const legalLinks = [
   { href: LEGAL_PATHS.terms, label: "Termos de Uso", external: false },
   { href: LEGAL_PATHS.privacy, label: "Política de Privacidade", external: false },
-  { href: LEGAL_PATHS.accountDeletion, label: "Exclusão de conta", external: false },
   { href: SUPPORT_WHATSAPP_URL, label: "Contato e suporte", external: true },
 ]
 
