@@ -1,90 +1,61 @@
-import { ClipboardList, Camera, AlertTriangle, PenTool, FileText, History } from "lucide-react"
-
 const features = [
   {
-    icon: ClipboardList,
-    title: "Checklist Guiado",
-    description: "Passo a passo. Sem esquecer nada.",
+    icon: "/images/icones/voz.png",
+    title: "Preencher com IA",
+    description: "Fale ou cole a mensagem do chamado. Cliente, veículo e endereços aparecem para você conferir antes de aplicar.",
   },
   {
-    icon: Camera,
-    title: "Fotos do Veículo",
-    description: "Quantas fotos precisar. Com registro.",
+    icon: "/images/icones/placa.png",
+    title: "Consulta de placa",
+    description: "Digite a placa e o app traz marca, modelo, cor e tipo do veículo.",
   },
   {
-    icon: AlertTriangle,
-    title: "Ocorrências",
-    description: "Anote avarias e observações.",
+    icon: "/images/icones/vistoria.png",
+    title: "Vistoria e fotos",
+    description: "Tudo começa como OK: marque só o que estiver avariado ou ausente. Fotos com código, em sequência.",
   },
   {
-    icon: PenTool,
-    title: "Assinatura na Tela",
-    description: "Cliente e motorista assinam no celular.",
+    icon: "/images/icones/assinatura-link.png",
+    title: "Assinatura por link",
+    description: "Cliente na coleta e recebedor no destino assinam pelo próprio celular, sem login.",
   },
   {
-    icon: FileText,
-    title: "PDF Automático",
-    description: "Gera o documento na hora.",
+    icon: "/images/icones/laudo.png",
+    title: "Laudo em PDF com sua marca",
+    description: "Logotipo, vistoria item a item, fotos e assinaturas. Compartilhe direto do app.",
   },
   {
-    icon: History,
-    title: "Histórico Completo",
-    description: "Tudo salvo e organizado, com sua marca.",
+    icon: "/images/icones/parceiro.png",
+    title: "Trabalho com parceiro",
+    description: "Envie um link para outro guincheiro preencher o atendimento. Você acompanha e confere tudo.",
   },
 ]
 
 export function Features() {
   return (
-    <section id="diferenciais" className="py-16 sm:py-20 lg:py-24 bg-background scroll-mt-20">
+    <section id="recursos" className="scroll-mt-20 bg-background py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
-            Tudo em um só app
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-balance font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            Tudo o que o atendimento pede, em um só app
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Funcionalidades pensadas para o dia a dia do guincheiro
-          </p>
+          <p className="mt-4 text-lg text-muted-foreground">Remoção ou SOS, do chamado à assinatura.</p>
         </div>
 
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature, index) => (
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature) => (
             <div
-              key={index}
-              className="group p-6 bg-card border border-border rounded-xl hover:border-accent hover:shadow-lg transition-all duration-300"
+              key={feature.title}
+              className="rounded-xl border border-border bg-card p-6 transition-colors duration-300 hover:border-accent"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary group-hover:bg-accent transition-colors duration-300">
-                <feature.icon className="h-6 w-6 text-primary-foreground group-hover:text-accent-foreground transition-colors duration-300" />
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-accent">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={feature.icon} alt="" width={160} height={160} className="h-10 w-10 object-contain" />
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-card-foreground">
-                {feature.title}
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {feature.description}
-              </p>
+              <h3 className="mt-5 text-lg font-semibold text-card-foreground">{feature.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
             </div>
           ))}
-        </div>
-      </div>
-
-      <div className="mt-16 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center p-8 bg-muted rounded-2xl">
-          <h3 className="text-xl sm:text-2xl font-bold text-foreground">
-            Chega de papel e discussão por avaria.
-          </h3>
-          <div className="mt-8 grid sm:grid-cols-3 gap-6">
-            <div className="flex flex-col items-center gap-2">
-              <Camera className="h-8 w-8 text-accent" />
-              <p className="font-semibold text-foreground">Fotos ilimitadas</p>
-            </div>
-            <div className="flex flex-col items-center gap-2">
-              <PenTool className="h-8 w-8 text-accent" />
-              <p className="font-semibold text-foreground">Assinatura na tela</p>
-            </div>
-            <div className="flex flex-col items-center gap-2">
-              <FileText className="h-8 w-8 text-accent" />
-              <p className="font-semibold text-foreground">PDF com sua Marca</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

@@ -1,34 +1,30 @@
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Download, Eye } from "lucide-react"
-import { APP_URL } from "@/lib/links"
+import { MessageCircle } from "lucide-react"
+import { StoreButtons } from "@/components/store-buttons"
+import { SALES_WHATSAPP_URL } from "@/lib/links"
 
 export function FinalCTA() {
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-primary">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary-foreground text-balance">
-          Pronto para profissionalizar suas remoções?
+    <section className="bg-primary py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 className="text-balance font-display text-3xl font-extrabold tracking-tight text-primary-foreground sm:text-4xl lg:text-5xl">
+          Seu próximo atendimento já pode sair com laudo.
         </h2>
-        <p className="mt-4 text-lg text-primary-foreground/80 max-w-2xl mx-auto">
-          Acesse o GuinCheck pelo navegador e instale no celular em poucos toques.
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-ink-soft">
+          Baixe o GuinCheck e teste grátis por 7 dias.
         </p>
 
-        <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold text-base h-14 px-8">
-            <Link href={APP_URL} target="_blank" rel="noopener noreferrer">
-              <Download className="mr-2 h-5 w-5" />
-              Acessar app
-            </Link>
-          </Button>
-          
-          <Button asChild size="lg" variant="outline" className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-semibold text-base h-14 px-8">
-            <Link href="#ver-por-dentro">
-              <Eye className="mr-2 h-5 w-5" />
-              Ver por dentro
-            </Link>
-          </Button>
-        </div>
+        <StoreButtons align="center" className="mt-9" />
+
+        <Link
+          href={SALES_WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 text-center text-sm font-semibold text-ink-soft underline-offset-4 hover:text-accent hover:underline"
+        >
+          <MessageCircle className="h-4 w-4" />
+          Ficou com dúvida? Fale com a gente no WhatsApp
+        </Link>
       </div>
     </section>
   )

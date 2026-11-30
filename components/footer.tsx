@@ -1,5 +1,4 @@
 import Link from "next/link"
-import Image from "next/image"
 import { Mail, MessageCircle, Phone } from "lucide-react"
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_WHATSAPP_URL } from "@/lib/links"
 import { LEGAL_PATHS, SUPPORT_EMAIL } from "@/lib/institutional"
@@ -13,21 +12,16 @@ const legalLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-primary py-12">
+    <footer className="border-t border-white/10 bg-primary py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex flex-col items-center md:items-start gap-3">
             <Link href="/">
-              <Image
-                src="/images/logo-branco.png"
-                alt="GuinCheck"
-                width={140}
-                height={48}
-                className="h-10 w-auto"
-              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/marca/logo-branco.png" alt="GuinCheck" width={400} height={250} className="h-12 w-auto" />
             </Link>
             <p className="text-sm text-primary-foreground/70 text-center md:text-left">
-              Checklist de Remoção de Veículos.
+              Do chamado ao laudo, tudo no celular.
             </p>
           </div>
 
@@ -79,6 +73,9 @@ export function Footer() {
         <div className="mt-6 pt-6 border-t border-primary-foreground/10 text-center">
           <p className="text-sm text-primary-foreground/50">
             © {new Date().getFullYear()} GuinCheck. Todos os direitos reservados.
+          </p>
+          <p className="mt-2 text-xs text-primary-foreground/40">
+            Google Play e o logotipo do Google Play são marcas da Google LLC. App Store é uma marca da Apple Inc.
           </p>
         </div>
       </div>

@@ -1,16 +1,30 @@
 import React from "react"
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import '@fontsource/inter/400.css'
+import '@fontsource/inter/500.css'
+import '@fontsource/inter/600.css'
+import '@fontsource/inter/700.css'
+import '@fontsource/archivo/800.css'
 import { ConditionalAnalytics } from '@/components/conditional-analytics'
 import './globals.css'
 
-const inter = Inter({ subsets: ["latin"] });
+const TITLE = 'GuinCheck | Checklist de remoção e SOS com IA e laudo em PDF'
+const DESCRIPTION =
+  'App para guincheiro: preencha o chamado com IA, consulte a placa, faça a vistoria com fotos, colete assinaturas por link e entregue um laudo em PDF com a sua marca. Baixe na Google Play.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://guincheck.com.br'),
-  title: 'GuinCheck | Checklist de Remoção com Assinatura e PDF',
-  description: 'App para motoristas e empresas de guincho: checklist guiado, fotos, assinatura na tela e PDF para compartilhar.',
-  generator: 'v0.app',
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: 'https://guincheck.com.br',
+    siteName: 'GuinCheck',
+    locale: 'pt_BR',
+    type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'GuinCheck' }],
+  },
   icons: {
     icon: [
       {
@@ -31,7 +45,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0f172a',
+  themeColor: '#0a1a3d',
   width: 'device-width',
   initialScale: 1,
 }

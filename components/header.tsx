@@ -2,92 +2,78 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import Image from "next/image"
-import { Download, Menu, X } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { APP_URL } from "@/lib/links"
+import { Menu, X } from "lucide-react"
+import { PLAY_STORE_URL } from "@/lib/links"
 
 const navItems = [
-  { label: "Diferenciais", href: "#diferenciais" },
-  { label: "Ver por Dentro", href: "#ver-por-dentro" },
-  { label: "Como Funciona", href: "#como-funciona" },
-  { label: "Para Quem", href: "#para-quem" },
+  { label: "Recursos", href: "#recursos" },
+  { label: "Veja por dentro", href: "#ver-por-dentro" },
+  { label: "Como funciona", href: "#como-funciona" },
   { label: "Planos", href: "#planos" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Dúvidas", href: "#faq" },
 ]
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-border">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center">
-            <Image
-              src="/images/logo.png"
-              alt="GuinCheck"
-              width={140}
-              height={48}
-              className="h-10 w-auto"
-              priority
-            />
+          <Link href="/" className="flex items-center" aria-label="GuinCheck — início">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/marca/logo.png" alt="GuinCheck" width={400} height={243} className="h-10 w-auto" />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-5">
+          <nav aria-label="Seções" className="hidden items-center gap-7 lg:flex">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
-            <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold h-11 px-5">
-              <Link href={APP_URL} target="_blank" rel="noopener noreferrer">
-                <Download className="mr-2 h-5 w-5" />
-                Acessar app
-              </Link>
-            </Button>
+          <div className="hidden items-center md:flex">
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/marca/google-play-icone.png" alt="" width={18} height={19} className="h-[18px] w-auto" />
+              Baixar grátis
+            </a>
           </div>
 
           <button
             type="button"
-            className="md:hidden p-2 rounded-lg hover:bg-muted transition-colors"
+            className="rounded-lg p-2 transition-colors hover:bg-muted md:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? (
-              <X className="h-6 w-6 text-foreground" />
-            ) : (
-              <Menu className="h-6 w-6 text-foreground" />
-            )}
+            {mobileMenuOpen ? <X className="h-6 w-6 text-foreground" /> : <Menu className="h-6 w-6 text-foreground" />}
           </button>
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border">
-            <nav className="flex flex-col gap-2">
+          <div className="border-t border-border py-4 md:hidden">
+            <nav aria-label="Seções" className="flex flex-col gap-1">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
+                  className="rounded-lg px-3 py-3 text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.label}
                 </Link>
               ))}
-              <Button asChild size="lg" className="mt-2 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold">
-                <Link href={APP_URL} target="_blank" rel="noopener noreferrer">
-                  <Download className="mr-2 h-5 w-5" />
-                  Acessar app
-                </Link>
-              </Button>
             </nav>
           </div>
         )}

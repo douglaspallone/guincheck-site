@@ -1,45 +1,35 @@
-import { Camera, WifiOff, FileText } from "lucide-react"
-
 const benefits = [
   {
-    icon: Camera,
-    title: "Sem limite de fotos",
-    text: "Registre quantas fotos precisar",
+    icon: "/images/icones/voz.png",
+    title: "Preencha falando",
+    text: "Conte o chamado ou cole a mensagem. A IA preenche e você confere.",
   },
   {
-    icon: WifiOff,
-    title: "Funciona offline",
-    text: "Use sem internet na remoção",
+    icon: "/images/icones/assinatura-link.png",
+    title: "Assinatura por link",
+    text: "O cliente assina no celular dele, sem instalar nada.",
   },
   {
-    icon: FileText,
-    title: "PDF pronto na hora",
-    text: "Gere e envie na hora",
+    icon: "/images/icones/sync.png",
+    title: "Funciona sem internet",
+    text: "Tudo fica salvo no aparelho e sincroniza depois.",
   },
 ]
 
 export function Problem() {
   return (
-    <section className="py-12 sm:py-16 bg-accent">
+    <section className="border-b-4 border-primary bg-accent py-12 sm:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid sm:grid-cols-3 gap-6">
-          {benefits.map((benefit, index) => (
-            <div
-              key={index}
-              className="flex flex-col items-center gap-3 p-6 bg-accent-foreground/10 rounded-xl text-center"
-            >
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-accent-foreground">
-                <benefit.icon className="h-8 w-8 text-accent" />
-              </div>
-              <h3 className="text-lg font-bold text-accent-foreground">
-                {benefit.title}
-              </h3>
-              <p className="text-sm text-accent-foreground/80">
-                {benefit.text}
-              </p>
-            </div>
+        <ul className="grid gap-8 sm:grid-cols-3 sm:gap-6">
+          {benefits.map((benefit) => (
+            <li key={benefit.title} className="flex flex-col items-center gap-3 text-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={benefit.icon} alt="" width={160} height={160} className="h-16 w-16 object-contain" />
+              <h2 className="font-display text-xl font-extrabold text-accent-foreground">{benefit.title}</h2>
+              <p className="max-w-xs text-sm text-accent-foreground/80">{benefit.text}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

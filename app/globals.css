@@ -4,25 +4,25 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.99 0 0);
-  --foreground: oklch(0.15 0.02 255);
+  --background: #ffffff;
+  --foreground: #101828;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.02 255);
+  --card-foreground: #101828;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.02 255);
-  --primary: oklch(0.25 0.06 255);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.96 0.01 255);
-  --secondary-foreground: oklch(0.25 0.06 255);
-  --muted: oklch(0.96 0.01 255);
-  --muted-foreground: oklch(0.5 0.02 255);
-  --accent: oklch(0.88 0.18 90);
-  --accent-foreground: oklch(0.25 0.06 255);
+  --popover-foreground: #101828;
+  --primary: #0a1a3d;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f6;
+  --secondary-foreground: #0a1a3d;
+  --muted: #f5f6f8;
+  --muted-foreground: #475467;
+  --accent: #ffd100;
+  --accent-foreground: #0a1a3d;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.01 255);
-  --input: oklch(0.92 0.01 255);
-  --ring: oklch(0.25 0.06 255);
+  --border: #eaecf0;
+  --input: #d0d5dd;
+  --ring: #2d4c9c;
   --chart-1: oklch(0.25 0.06 255);
   --chart-2: oklch(0.88 0.18 90);
   --chart-3: oklch(0.5 0.02 255);
@@ -76,6 +76,9 @@
 
 @theme inline {
   --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Archivo', 'Arial Black', system-ui, sans-serif;
+  --color-brand-blue: #0062e8;
+  --color-ink-soft: #c7d0e0;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -125,4 +128,22 @@
   html {
     scroll-behavior: smooth;
   }
+}
+
+/* Faixa de sinalização da marca (usada só em bordas). */
+.faixa-sinalizacao {
+  background: repeating-linear-gradient(-45deg, #0a1a3d 0 10px, #ffd100 10px 20px);
+}
+
+/* Alternância das telas no celular da abertura. */
+@keyframes tela-ciclo {
+  0%, 30% { opacity: 1; }
+  33.3%, 97% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.tela-ciclo { animation: tela-ciclo 12s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .tela-ciclo { animation: none; }
+  .tela-ciclo:not(:first-child) { display: none; }
+  html { scroll-behavior: auto; }
 }
