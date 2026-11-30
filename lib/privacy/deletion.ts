@@ -70,6 +70,19 @@ export function buildDeletionMailto(supportEmail: string, email: string, reason:
   return `mailto:${supportEmail}?subject=${encodeURIComponent("Solicitação de exclusão de conta GuinCheck")}&body=${encodeURIComponent(lines.join("\n"))}`
 }
 
+/** UUID v4 (o backend exige esse formato em `requestId`; qualquer outro vira 400). */
+export function newRequestId(): string {
+  const c = globalThis.crypto
+  if (c && typeof c.randomUUID === "function") return c.randomUUID()
+  const bytes = new Uint8Array(16)
+  if (c && typeof c.getRandomValues === "function") c.getRandomValues(bytes)
+  else for (let i = 0; i < 16; i += 1) bytes[i] = Math.floor(Math.random() * 256)
+  bytes[6] = (bytes[6] & 0x0f) | 0x40
+  bytes[8] = (bytes[8] & 0x3f) | 0x80
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+}
+
 export const parseProtocol = (value: unknown): string | null =>
   typeof value === "string" && PROTOCOL_PATTERN.test(value) ? value : null
 
@@ -143,8 +156,11 @@ export async function submitDeletionRequest(
       options,
     )
     if (result.status === 429) return { kind: "rate_limited" }
+    // 400 = pedido recusado na validação (o servidor responde sempre o mesmo texto genérico).
     // Nunca repassa texto do servidor à tela: uma mensagem específica poderia revelar se existe conta.
-    if (result.status >= 400 && result.status < 500) return { kind: "invalid" }
+    if (result.status === 400) return { kind: "invalid" }
+    // Demais 4xx (403 origem não permitida, 404, 405...) não são culpa de quem preenche: tratar como indisponível.
+    if (result.status >= 400 && result.status < 500) return { kind: "unavailable" }
     // Só vale como "recebida" a resposta de sucesso explícita do servidor (nunca presumir).
     if (!result.ok || result.json?.ok !== true) return { kind: "unavailable" }
     return { kind: "received", protocol: parseProtocol(result.json.protocol) }
@@ -158,9 +174,11 @@ export async function confirmDeletionRequest(baseUrl: string, token: string, opt
   try {
     const result = await postJson(baseUrl, "confirmSiteAccountDeletion", { token }, options)
     if (result.status === 429) return { kind: "rate_limited" }
-    // 410 = prazo do link terminou (contrato). Demais 4xx = inválido ou já utilizado.
+    // 410 = prazo do link terminou (24 h). 400 = inválido, já usado ou pedido encerrado.
     if (result.status === 410) return { kind: "expired" }
-    if (result.status >= 400 && result.status < 500) return { kind: "invalid_token" }
+    if (result.status === 400 || result.status === 404) return { kind: "invalid_token" }
+    // 403/405 e demais 4xx: problema de acesso, não do link. 5xx/503: indisponível (sem segredos no backend).
+    if (result.status >= 400 && result.status < 500) return { kind: "unavailable" }
     if (!result.ok || result.json?.ok !== true) return { kind: "unavailable" }
     return { kind: "confirmed" }
   } catch {

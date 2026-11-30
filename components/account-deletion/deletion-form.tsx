@@ -6,6 +6,7 @@ import { Turnstile } from "@/components/account-deletion/turnstile"
 import {
   buildDeletionMailto,
   DELETION_REASONS,
+  newRequestId,
   submitDeletionRequest,
   validateDeletionForm,
   type DeletionFormErrors,
@@ -23,14 +24,6 @@ type Failure = null | "rate_limited" | "unavailable" | "invalid"
 
 const apiConfigured = Boolean(PRIVACY_API_BASE_URL)
 const turnstileEnabled = Boolean(TURNSTILE_SITE_KEY)
-
-function newRequestId() {
-  try {
-    return crypto.randomUUID()
-  } catch {
-    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`
-  }
-}
 
 export function DeletionForm() {
   const uid = useId()
@@ -334,6 +327,10 @@ function Received({ protocol, headingRef }: { protocol: string | null; headingRe
       <h2 ref={headingRef} tabIndex={-1} className="mt-4 text-2xl font-bold text-foreground outline-none">Solicitação recebida</h2>
       <p className="mt-3 text-base leading-relaxed text-foreground">
         Recebemos sua solicitação de exclusão de conta. Caso seja necessário confirmar sua identidade ou obter informações adicionais, nossa equipe entrará em contato pelo e-mail informado.
+      </p>
+      <p className="mt-3 text-base leading-relaxed text-foreground">
+        Enviamos uma mensagem de confirmação para o e-mail informado; o link vale por 24 horas. Se não encontrar a mensagem, olhe a caixa de spam ou
+        escreva para <a className="font-semibold text-primary underline underline-offset-2" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
       </p>
       {protocol && (
         <div className="mt-6 rounded-xl border border-border bg-background p-4">

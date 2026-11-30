@@ -100,9 +100,16 @@ async function submit() {
   console.log("  • Confirmação real, link expirado, reenvio e chegada ao Ops: manuais (ver docs/validacao-integrada.md).")
 }
 
-await legal()
-await cors()
-if (process.argv.includes("--submit")) await submit()
-else console.log("\n(sem --submit: nenhuma solicitação foi criada)")
-console.log(`\n${failures} falha(s), ${warnings} aviso(s)`)
-process.exitCode = failures ? 1 : 0
+async function main() {
+  await legal()
+  await cors()
+  if (process.argv.includes("--submit")) await submit()
+  else console.log("\n(sem --submit: nenhuma solicitação foi criada)")
+  console.log(`\n${failures} falha(s), ${warnings} aviso(s)`)
+  process.exitCode = failures ? 1 : 0
+}
+
+main().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})

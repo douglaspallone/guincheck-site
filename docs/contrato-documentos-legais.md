@@ -1,6 +1,6 @@
 # Contrato — documentos legais públicos (Ops → site)
 
-Fonte única: o backend do GuinCheck (`guincheck-legal-docs`, `functions/src/legalDocuments*.ts`). O site **não** cria
+Fonte única: o backend do GuinCheck (PR nº 90 de `NaoCompreCursos/guincheck-app`, `functions/src/legalDocuments*.ts`). O site **não** cria
 outro esquema de versionamento: lê, valida e desenha. Referência no backend (ainda não publicado em produção, em
 desenvolvimento na branch `feat/legal-documents-backend`).
 
@@ -38,13 +38,16 @@ Termos de Uso não existiam no site: sem fonte, `/termos` mostra "Documento em a
 
 ## Âncoras
 
-Os ids vêm do documento publicado. Reservado no backend: `inteligencia-artificial`. O app pediu também
-`whatsapp`, `retencao`, `exclusao-de-dados` e `direitos-dos-titulares`. **Pendência para o Ops:** acrescentar esses
-quatro a `RESERVED_SECTION_IDS` (mesmo mecanismo da IA), para que o editor os exija. Enquanto isso o site resolve
-**aliases** (`ANCHOR_ALIASES`): `#retencao` e `#exclusao-de-dados` → "Retenção e exclusão";
-`#direitos-dos-titulares` → "Direitos do usuário". Um id real igual ao alias sempre prevalece. Ids do texto legado:
-`dados-coletados`, `como-usamos-os-dados`, `armazenamento-local-e-sincronizacao`, `compartilhamento-de-dados`,
-`fotos-assinaturas-e-documentos`, `seguranca-dos-dados`, `retencao-e-exclusao`, `direitos-do-usuario`,
-`permissoes-do-dispositivo`, `criancas-e-adolescentes`, `alteracoes-nesta-politica`, `contato`.
-O texto legado **não tem** seções de IA nem WhatsApp, então `#inteligencia-artificial` e `#whatsapp` só funcionam
-depois da publicação pelo Ops.
+Os ids vêm do documento publicado. **As cinco âncoras da Política estão reservadas no backend** (contrato §7,
+`RESERVED_SECTION_IDS`): `inteligencia-artificial`, `whatsapp`, `retencao`, `exclusao-de-dados`,
+`direitos-dos-titulares`. Só a Política as usa (nos Termos são recusadas). A ausência de uma delas não bloqueia a
+publicação (o Ops avisa) e o link abre o documento no início. Verificado com o backend real: `tests/e2e/integrated.mjs`
+abre cada `/privacidade#<id>` com carga fria (conteúdo chega depois do HTML).
+
+Enquanto a Política publicada não tiver as cinco, o site mantém **aliases** para o texto legado (`ANCHOR_ALIASES`):
+`#retencao` e `#exclusao-de-dados` → "Retenção e exclusão"; `#direitos-dos-titulares` → "Direitos do usuário". Um id real
+igual ao alias sempre prevalece (com a Política nova os aliases deixam de ser usados). O texto legado **não tem** seções
+de IA nem de WhatsApp: `#inteligencia-artificial` e `#whatsapp` só funcionam depois da publicação pelo Ops.
+
+Antes do deploy das Functions o endereço de leitura responde 404 **sem CORS** (o navegador vê erro de rede): o site trata
+"404 ou erro de rede" como "documento ainda não disponível" e segue com a fonte local.

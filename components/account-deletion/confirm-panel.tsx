@@ -69,8 +69,9 @@ export function ConfirmPanel() {
         <Clock className="h-10 w-10 text-primary" aria-hidden="true" />
         <h2 className="mt-4 text-2xl font-bold text-foreground">O prazo deste link terminou</h2>
         <p className="mt-3 text-base leading-relaxed text-foreground">
-          Por segurança, o link de confirmação vale por tempo limitado. Para receber um novo link, preencha o
-          formulário de exclusão de novo com o mesmo e-mail. A conta ainda não foi excluída.
+          Por segurança, o link de confirmação vale por 24 horas. Para receber um novo link, preencha o
+          formulário de exclusão de novo com o mesmo e-mail (se o novo e-mail não chegar em alguns minutos, escreva
+          para o suporte). A conta ainda não foi excluída.
         </p>
         <a
           href="/exclusao-de-conta"

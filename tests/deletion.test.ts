@@ -3,6 +3,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import {
   buildDeletionMailto,
+  newRequestId,
   confirmDeletionRequest,
   DELETION_REASONS,
   parseProtocol,
@@ -114,6 +115,11 @@ test("envio: 400 → inválido SEM repassar texto do servidor (evita vazar estad
   assert.deepEqual(invalid, { kind: "invalid" })
   const limited = await submitDeletionRequest("https://api.example", payload, { fetchImpl: asFetch(async () => json({}, 429)) })
   assert.deepEqual(limited, { kind: "rate_limited" })
+  // 403 (origem fora da lista), 405 e 503 (sem segredos/e-mail no backend) não são culpa de quem preenche.
+  for (const status of [403, 404, 405, 500, 503]) {
+    const r = await submitDeletionRequest("https://api.example", payload, { fetchImpl: asFetch(async () => json({ error: "unavailable" }, status)) })
+    assert.deepEqual(r, { kind: "unavailable" }, String(status))
+  }
 })
 
 test("envio: tempo esgotado vira indisponível (e libera nova tentativa)", async () => {
@@ -122,6 +128,20 @@ test("envio: tempo esgotado vira indisponível (e libera nova tentativa)", async
   const result = await submitDeletionRequest("https://api.example", payload, { fetchImpl: hang, timeoutMs: 40 })
   assert.deepEqual(result, { kind: "unavailable" })
   assert.ok(Date.now() - started < 1000)
+})
+
+test("requestId: UUID v4 válido, inclusive sem crypto.randomUUID", () => {
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
+  assert.match(newRequestId(), uuid)
+  const original = Object.getOwnPropertyDescriptor(globalThis, "crypto")
+  try {
+    Object.defineProperty(globalThis, "crypto", { value: { getRandomValues: (a: Uint8Array) => globalThis.crypto && a.fill(7) }, configurable: true })
+    assert.match(newRequestId(), uuid)
+    Object.defineProperty(globalThis, "crypto", { value: undefined, configurable: true })
+    assert.match(newRequestId(), uuid)
+  } finally {
+    if (original) Object.defineProperty(globalThis, "crypto", original)
+  }
 })
 
 test("protocolo: só aceita formato seguro", () => {
@@ -137,9 +157,12 @@ test("confirmação de titularidade: resultados e token só no fragmento", async
   })
   assert.deepEqual(ok, { kind: "confirmed" })
   assert.equal(seen, 'https://api.example/confirmSiteAccountDeletion {"token":"tok"}')
-  assert.deepEqual(await confirmDeletionRequest("https://api.example", "tok", { fetchImpl: asFetch(async () => json({}, 400)) }), { kind: "invalid_token" })
+  assert.deepEqual(await confirmDeletionRequest("https://api.example", "tok", { fetchImpl: asFetch(async () => json({ error: "invalid_token" }, 400)) }), { kind: "invalid_token" })
   assert.deepEqual(await confirmDeletionRequest("https://api.example", "tok", { fetchImpl: asFetch(async () => json({}, 410)) }), { kind: "expired" })
   assert.deepEqual(await confirmDeletionRequest("https://api.example", "tok", { fetchImpl: asFetch(async () => json({}, 404)) }), { kind: "invalid_token" })
+  for (const status of [403, 405, 503]) {
+    assert.deepEqual(await confirmDeletionRequest("https://api.example", "tok", { fetchImpl: asFetch(async () => json({}, status)) }), { kind: "unavailable" }, String(status))
+  }
   assert.deepEqual(await confirmDeletionRequest("https://api.example", "tok", { fetchImpl: asFetch(async () => json({}, 429)) }), { kind: "rate_limited" })
   assert.deepEqual(await confirmDeletionRequest("https://api.example", "tok", { fetchImpl: asFetch(async () => json({}, 500)) }), { kind: "unavailable" })
   assert.deepEqual(await confirmDeletionRequest("https://api.example", "tok", { fetchImpl: asFetch(async () => json({ ok: false })) }), { kind: "unavailable" })
